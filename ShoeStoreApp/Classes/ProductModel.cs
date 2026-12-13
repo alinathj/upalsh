@@ -14,7 +14,6 @@
         public int StockQuantity { get; set; }
         public string Photo { get; set; }
 
-        // Логика для XAML (цвета и цены)
         public decimal FinalPrice => Price - (Price * Discount / 100);
         public bool HasDiscount => Discount > 0;
         public bool IsHighDiscount => Discount > 15;

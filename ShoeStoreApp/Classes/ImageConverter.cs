@@ -9,7 +9,6 @@ namespace ShoeStoreApp.Classes
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             string photoName = value as string;
-
             if (string.IsNullOrWhiteSpace(photoName))
                 return "/Images/picture.png";
 
