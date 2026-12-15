@@ -9,7 +9,7 @@ namespace ShoeStoreApp.Classes
 {
     public static class Core
     {
-        public static ZadanieEntities Context = new ZadanieEntities();
+        public static ZadanieEntities1 Context = new ZadanieEntities1();
         public static Users CurrentUser = null;
     }
 }

@@ -13,10 +13,10 @@ namespace ShoeStoreApp
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class ZadanieEntities : DbContext
+    public partial class ZadanieEntities1 : DbContext
     {
-        public ZadanieEntities()
-            : base("name=ZadanieEntities")
+        public ZadanieEntities1()
+            : base("name=ZadanieEntities1")
         {
         }
     
@@ -34,6 +34,7 @@ namespace ShoeStoreApp
         public virtual DbSet<Products> Products { get; set; }
         public virtual DbSet<Roles> Roles { get; set; }
         public virtual DbSet<Suppliers> Suppliers { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Units> Units { get; set; }
         public virtual DbSet<Users> Users { get; set; }
     }

@@ -6,28 +6,57 @@
       xmlns:local="clr-namespace:ShoeStoreApp.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="Заказы" Background="White" FontFamily="Times New Roman">
-    <Grid Margin="10">
+      Title="Заказы" Background="White" FontFamily="Times New Roman"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Page.Resources>
+
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Border Background="#7FFF00" Padding="10" Margin="0,0,0,10">
+        <Border Grid.Row="0" Background="#7FFF00" Padding="10">
             <Grid>
-                <TextBlock Text="Список заказов" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
-                <Button Content="Назад в каталог" Click="BtnBack_Click" HorizontalAlignment="Right" Background="#00FA9A" Padding="10,5"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Назад в каталог" Click="BtnBack_Click" Margin="0,0,15,0"/>
+                </StackPanel>
+
+                <TextBlock x:Name="txtUserName" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="18"/>
             </Grid>
         </Border>
 
-        <DataGrid x:Name="DgOrders" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" FontSize="14">
+        <DataGrid x:Name="DgOrders" Grid.Row="1" Margin="10"
+                  AutoGenerateColumns="False" IsReadOnly="True" FontSize="14"
+                  CanUserAddRows="False" SelectionMode="Single" SelectionUnit="FullRow">
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <EventSetter Event="MouseDoubleClick" Handler="Row_MouseDoubleClick"/>
+                </Style>
+            </DataGrid.RowStyle>
+
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Номер заказа" Binding="{Binding OrderID}" Width="100"/>
-                <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate, StringFormat='dd.MM.yyyy'}" Width="100"/>
-                <DataGridTextColumn Header="Клиент (ФИО)" Binding="{Binding Users.FullName}" Width="*"/>
-                <DataGridTextColumn Header="Статус" Binding="{Binding OrderStatuses.StatusName}" Width="120"/>
-                <DataGridTextColumn Header="Адрес пункта выдачи" Binding="{Binding PickupPoints.Address}" Width="250"/>
+                <DataGridTextColumn Header="Артикул заказа" Binding="{Binding OrderArticle}" Width="110"/>
+                <DataGridTextColumn Header="Товар (артикул)" Binding="{Binding ProductArticle}" Width="140"/>
+                <DataGridTextColumn Header="Дата заказа" Binding="{Binding OrderDate, StringFormat='dd.MM.yyyy', TargetNullValue='—'}" Width="110"/>
+                <DataGridTextColumn Header="Дата выдачи" Binding="{Binding DeliveryDate, StringFormat='dd.MM.yyyy'}" Width="110"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="120"/>
+                <DataGridTextColumn Header="Адрес" Binding="{Binding PickupAddress}" Width="*"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="200"/>
             </DataGrid.Columns>
         </DataGrid>
+
+        <Border Grid.Row="2" Padding="10" Background="#F0F0F0" BorderBrush="Gray" BorderThickness="0,1,0,0"
+                Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button Content="Добавить" Click="BtnAddOrder_Click" Margin="0,0,10,0"/>
+                <Button Content="Удалить" Click="BtnDeleteOrder_Click" Background="#FF6347"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Page>

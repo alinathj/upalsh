@@ -2,7 +2,8 @@
 {
     public class ProductModel
     {
-        public string Article { get; set; }
+        public int Id { get; set; } 
+        public string Article { get; set; } 
         public string ProductName { get; set; }
         public string CategoryName { get; set; }
         public string Description { get; set; }

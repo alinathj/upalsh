@@ -5,12 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ShoeStoreApp.Windows"
         mc:Ignorable="d"
-       Title="Товар" Height="600" Width="400"
+        Title="Товар" Height="680" Width="450"
         WindowStartupLocation="CenterScreen" FontFamily="Times New Roman"
         Background="White">
     <Grid Margin="10">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="120"/>
+            <ColumnDefinition Width="130"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
@@ -29,8 +29,8 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Артикул:" Grid.Row="0" VerticalAlignment="Center"/>
-        <TextBox x:Name="TxtArticle" Grid.Row="0" Grid.Column="1" Margin="0,5" Height="25"/>
+        <TextBlock Text="ID товара:" Grid.Row="0" VerticalAlignment="Center"/>
+        <TextBox x:Name="TxtArticle" Grid.Row="0" Grid.Column="1" Margin="0,5" Height="25" IsReadOnly="True" Background="LightGray"/>
 
         <TextBlock Text="Название:" Grid.Row="1" VerticalAlignment="Center"/>
         <TextBox x:Name="TxtName" Grid.Row="1" Grid.Column="1" Margin="0,5" Height="25"/>
@@ -59,10 +59,23 @@
         <TextBlock Text="Кол-во:" Grid.Row="9" VerticalAlignment="Center"/>
         <TextBox x:Name="TxtStock" Grid.Row="9" Grid.Column="1" Margin="0,5" Height="25"/>
 
-        <TextBlock Text="Фото (имя файла):" Grid.Row="10" VerticalAlignment="Center"/>
-        <TextBox x:Name="TxtPhoto" Grid.Row="10" Grid.Column="1" Margin="0,5" Height="25"/>
+        <TextBlock Text="Фото:" Grid.Row="10" VerticalAlignment="Top" Margin="0,5,0,0"/>
+        <StackPanel Grid.Row="10" Grid.Column="1" Margin="0,5">
+            <Border BorderBrush="Gray" BorderThickness="1" Width="120" Height="100" HorizontalAlignment="Left" Margin="0,0,0,5">
+                <Image x:Name="ImgPreview" Stretch="Uniform"/>
+            </Border>
 
-        <StackPanel Grid.Row="11" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TxtPhoto" Height="25" IsReadOnly="True" Grid.Column="0"/>
+                <Button Content="Выбрать фото..." Click="BtnSelectPhoto_Click" Grid.Column="1" Margin="5,0,0,0" Padding="8,2"/>
+            </Grid>
+        </StackPanel>
+
+        <StackPanel Grid.Row="11" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
             <Button Content="Сохранить" Click="BtnSave_Click" Width="100" Margin="0,0,10,0"/>
             <Button Content="Отмена" Click="BtnCancel_Click" Width="100" Background="LightGray"/>
         </StackPanel>

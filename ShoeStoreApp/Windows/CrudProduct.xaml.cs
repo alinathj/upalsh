@@ -1,25 +1,36 @@
 ﻿using System;
+using System.IO;
 using System.Linq;
 using System.Windows;
+using System.Windows.Media.Imaging;
+using Microsoft.Win32;
 using ShoeStoreApp.Classes;
 
 namespace ShoeStoreApp.Windows
 {
     public partial class CrudProduct : Window
     {
-        private string editArticle = null;
+        private string editArticle = null; // Реальный ключ в БД
 
-        public CrudProduct(string article = null)
+        public CrudProduct(ProductModel product = null)
         {
             InitializeComponent();
-            editArticle = article;
             LoadComboBoxes();
 
-            if (editArticle != null)
+            if (product != null)
             {
-                Title = "Редактирование";
-                TxtArticle.IsReadOnly = true;
+                editArticle = product.Article; // Запоминаем ключ из БД
+                Title = "Редактирование товара";
+                TxtArticle.Text = product.Id.ToString(); // Показываем числовой ID
                 LoadData();
+            }
+            else
+            {
+                Title = "Добавление товара";
+                // Следующий ID
+                int nextId = Core.Context.Products.Count() + 1;
+                TxtArticle.Text = nextId.ToString();
+                SetPreview("");
             }
         }
 
@@ -36,7 +47,6 @@ namespace ShoeStoreApp.Windows
             var p = Core.Context.Products.FirstOrDefault(x => x.Article == editArticle);
             if (p != null)
             {
-                TxtArticle.Text = p.Article;
                 TxtName.Text = p.ProductName;
                 CmbCategory.SelectedValue = p.CategoryID;
                 TxtDescription.Text = p.Description;
@@ -47,6 +57,74 @@ namespace ShoeStoreApp.Windows
                 CmbUnit.SelectedValue = p.UnitID;
                 TxtStock.Text = p.StockQuantity.ToString();
                 TxtPhoto.Text = p.Photo;
+                SetPreview(p.Photo);
+            }
+        }
+
+        // Загрузка превью (заглушка, ресурс или файл из папки Images)
+        private void SetPreview(string photoName)
+        {
+            try
+            {
+                BitmapImage bmp = new BitmapImage();
+                bmp.BeginInit();
+
+                if (string.IsNullOrWhiteSpace(photoName))
+                {
+                    // Заглушка
+                    bmp.UriSource = new Uri("pack://application:,,,/Images/picture.png", UriKind.Absolute);
+                }
+                else if (File.Exists(photoName))
+                {
+                    bmp.UriSource = new Uri(photoName, UriKind.Absolute);
+                }
+                else
+                {
+                    string localPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", photoName);
+                    if (File.Exists(localPath))
+                        bmp.UriSource = new Uri(localPath, UriKind.Absolute);
+                    else
+                        bmp.UriSource = new Uri("pack://application:,,,/Images/" + photoName, UriKind.Absolute);
+                }
+
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
+                bmp.EndInit();
+                ImgPreview.Source = bmp;
+            }
+            catch
+            {
+                ImgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/Images/picture.png", UriKind.Absolute));
+            }
+        }
+
+        // Выбор фото из проводника
+        private void BtnSelectPhoto_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog dialog = new OpenFileDialog();
+            dialog.Title = "Выберите изображение товара";
+            dialog.Filter = "Изображения (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp";
+
+            if (dialog.ShowDialog() == true)
+            {
+                try
+                {
+                    string sourcePath = dialog.FileName;
+                    string fileName = Path.GetFileName(sourcePath);
+
+                    string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
+                    if (!Directory.Exists(imagesFolder))
+                        Directory.CreateDirectory(imagesFolder);
+
+                    string destPath = Path.Combine(imagesFolder, fileName);
+                    File.Copy(sourcePath, destPath, true);
+
+                    TxtPhoto.Text = fileName;
+                    SetPreview(destPath);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Не удалось загрузить фото: " + ex.Message, "Ошибка");
+                }
             }
         }
 
@@ -54,21 +132,23 @@ namespace ShoeStoreApp.Windows
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(TxtArticle.Text) || string.IsNullOrWhiteSpace(TxtName.Text))
+                if (string.IsNullOrWhiteSpace(TxtName.Text))
                 {
-                    MessageBox.Show("Заполни артикул и название!");
+                    MessageBox.Show("Заполните Название!");
                     return;
                 }
 
                 Products p;
                 if (editArticle == null)
                 {
+                    // Добавление нового товара
                     p = new Products();
-                    p.Article = TxtArticle.Text;
+                    p.Article = TxtArticle.Text; // Сохраняем ID как артикул в БД
                     Core.Context.Products.Add(p);
                 }
                 else
                 {
+                    // Редактирование: ищем по старому ключу Article
                     p = Core.Context.Products.FirstOrDefault(x => x.Article == editArticle);
                 }
 
@@ -81,7 +161,7 @@ namespace ShoeStoreApp.Windows
                 p.Discount = decimal.Parse(TxtDiscount.Text);
                 p.UnitID = (int)CmbUnit.SelectedValue;
                 p.StockQuantity = int.Parse(TxtStock.Text);
-                p.Photo = TxtPhoto.Text;
+                p.Photo = string.IsNullOrWhiteSpace(TxtPhoto.Text) ? null : TxtPhoto.Text;
 
                 Core.Context.SaveChanges();
                 DialogResult = true;
@@ -89,7 +169,7 @@ namespace ShoeStoreApp.Windows
             }
             catch (Exception)
             {
-                MessageBox.Show("Ошибка! Проверь правильность ввода цифр (цена, скидка, кол-во).");
+                MessageBox.Show("Ошибка! Проверьте правильность ввода цифр (цена, скидка, кол-во).");
             }
         }
 
