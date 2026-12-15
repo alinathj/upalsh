@@ -10,7 +10,7 @@ namespace ShoeStoreApp.Windows
 {
     public partial class CrudProduct : Window
     {
-        private string editArticle = null; // Реальный ключ в БД
+        private string editArticle = null; 
 
         public CrudProduct(ProductModel product = null)
         {
@@ -19,15 +19,14 @@ namespace ShoeStoreApp.Windows
 
             if (product != null)
             {
-                editArticle = product.Article; // Запоминаем ключ из БД
+                editArticle = product.Article;
                 Title = "Редактирование товара";
-                TxtArticle.Text = product.Id.ToString(); // Показываем числовой ID
+                TxtArticle.Text = product.Id.ToString();
                 LoadData();
             }
             else
             {
                 Title = "Добавление товара";
-                // Следующий ID
                 int nextId = Core.Context.Products.Count() + 1;
                 TxtArticle.Text = nextId.ToString();
                 SetPreview("");
@@ -61,7 +60,6 @@ namespace ShoeStoreApp.Windows
             }
         }
 
-        // Загрузка превью (заглушка, ресурс или файл из папки Images)
         private void SetPreview(string photoName)
         {
             try
@@ -71,7 +69,6 @@ namespace ShoeStoreApp.Windows
 
                 if (string.IsNullOrWhiteSpace(photoName))
                 {
-                    // Заглушка
                     bmp.UriSource = new Uri("pack://application:,,,/Images/picture.png", UriKind.Absolute);
                 }
                 else if (File.Exists(photoName))
@@ -97,7 +94,6 @@ namespace ShoeStoreApp.Windows
             }
         }
 
-        // Выбор фото из проводника
         private void BtnSelectPhoto_Click(object sender, RoutedEventArgs e)
         {
             OpenFileDialog dialog = new OpenFileDialog();
@@ -141,14 +137,12 @@ namespace ShoeStoreApp.Windows
                 Products p;
                 if (editArticle == null)
                 {
-                    // Добавление нового товара
                     p = new Products();
-                    p.Article = TxtArticle.Text; // Сохраняем ID как артикул в БД
+                    p.Article = TxtArticle.Text; 
                     Core.Context.Products.Add(p);
                 }
                 else
                 {
-                    // Редактирование: ищем по старому ключу Article
                     p = Core.Context.Products.FirstOrDefault(x => x.Article == editArticle);
                 }
 

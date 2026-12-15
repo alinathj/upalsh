@@ -13,7 +13,6 @@
         <local:ImageConverter x:Key="ImageConverter"/>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
-        <!-- Стиль для выбора карточки (чтобы выделять выбранный товар для удаления) -->
         <Style TargetType="ListBoxItem">
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
             <Setter Property="Padding" Value="0"/>
@@ -35,7 +34,6 @@
             </Setter>
             <Style.Triggers>
                 <Trigger Property="IsSelected" Value="True">
-                    <!-- Подсветка выбранного товара для удаления -->
                     <Setter Property="BorderBrush" Value="#FF4500"/>
                 </Trigger>
             </Style.Triggers>
@@ -49,7 +47,6 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
         <Border Grid.Row="0" Background="{StaticResource SecondaryBackground}" Padding="10">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -58,21 +55,17 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- ЛЕВАЯ ЧАСТЬ: Логотип, Заголовок, Выход -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                     <Image Source="/Images/Icon.png" Height="40" Width="40" Margin="0,0,10,0" Stretch="Uniform"/>
                     <Button Content="Выход" Click="BtnLogout_Click" VerticalAlignment="Center"/>
                 </StackPanel>
 
-                <!-- ПРАВАЯ ЧАСТЬ: Фильтр, Сортировка, Поиск, ФИО -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
 
-                    <!-- Фильтрация по категориям (Менеджер/Админ) -->
                     <ComboBox x:Name="CmbFilter" Width="140" Height="30" Margin="0,0,8,0" 
                               SelectionChanged="CmbFilter_SelectionChanged"
                               Visibility="{Binding IsManagerOrAdmin, Converter={StaticResource BoolToVis}}"/>
 
-                    <!-- Сортировка (Менеджер/Админ) -->
                     <ComboBox x:Name="CmbSort" Width="140" Height="30" Margin="0,0,8,0" SelectedIndex="0" 
                               SelectionChanged="CmbSort_SelectionChanged"
                               Visibility="{Binding IsManagerOrAdmin, Converter={StaticResource BoolToVis}}">
@@ -81,24 +74,20 @@
                         <ComboBoxItem Content="Цена (по убыванию)"/>
                     </ComboBox>
 
-                    <!-- Поиск (Менеджер/Админ) -->
                     <TextBox x:Name="txtSearch" Width="130" Height="30" Margin="0,0,10,0" 
                              VerticalContentAlignment="Center" TextChanged="TxtSearch_TextChanged"
                              Visibility="{Binding IsManagerOrAdmin, Converter={StaticResource BoolToVis}}"/>
 
-                    <!-- ФИО пользователя -->
                     <TextBlock x:Name="txtUserName" FontSize="18" VerticalAlignment="Center"/>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- СПИСОК ТОВАРОВ -->
         <ListBox x:Name="ProductsList" Grid.Row="1" Margin="10" 
                  BorderThickness="0" Background="Transparent"
                  ScrollViewer.VerticalScrollBarVisibility="Auto">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <!-- Двойной клик по карточке = редактирование (для админа) -->
                     <Border BorderBrush="Black" BorderThickness="1" Padding="10"
                             MouseLeftButtonDown="ProductCard_MouseDoubleClick">
                         <Border.Style>
@@ -122,10 +111,8 @@
                                 <ColumnDefinition Width="140"/>
                             </Grid.ColumnDefinitions>
 
-                            <!-- Фото -->
                             <Image Source="{Binding Photo, Converter={StaticResource ImageConverter}}" Width="120" Height="120" Stretch="Uniform"/>
 
-                            <!-- Информация о товаре -->
                             <StackPanel Grid.Column="1" Margin="15,0">
                                 <StackPanel.Style>
                                     <Style TargetType="StackPanel">
@@ -146,7 +133,7 @@
                                 <TextBlock Text="{Binding SupplierName, StringFormat='Поставщик: {0}'}" Margin="0,5,0,0"/>
 
                                 <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
-                                    <TextBlock Text="{Binding Price, StringFormat='Цена: {0:C}'}" Foreground="Red" TextDecorations="Strikethrough">
+                                    <TextBlock Text="{Binding Price, StringFormat='Цена: {0}'}" Foreground="Red" TextDecorations="Strikethrough">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="Visibility" Value="Visible"/>
@@ -162,11 +149,11 @@
                                     <TextBlock Margin="10,0,0,0">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
-                                                <Setter Property="Text" Value="{Binding Price, StringFormat='Цена: {0:C}'}"/>
+                                                <Setter Property="Text" Value="{Binding Price, StringFormat='Цена: {0}'}"/>
                                                 <Setter Property="Foreground" Value="Black"/>
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding HasDiscount}" Value="True">
-                                                        <Setter Property="Text" Value="{Binding FinalPrice, StringFormat='Цена: {0:C}'}"/>
+                                                        <Setter Property="Text" Value="{Binding FinalPrice, StringFormat='Цена: {0}'}"/>
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding IsHighDiscount}" Value="True">
                                                         <Setter Property="Foreground" Value="White"/>
@@ -181,7 +168,6 @@
                                 <TextBlock Text="{Binding StockQuantity, StringFormat='На складе: {0}'}" Margin="0,5,0,0"/>
                             </StackPanel>
 
-                            <!-- Блок скидки -->
                             <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1" Padding="10" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding Discount, StringFormat='Скидка: {0}%'}" TextAlignment="Center" TextWrapping="Wrap" FontSize="14"/>
                             </Border>
@@ -191,20 +177,16 @@
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <!-- НИЖНЯЯ ПАНЕЛЬ (Заказы, Добавить, Удалить) -->
         <Border Grid.Row="2" Padding="10" Background="#F0F0F0" BorderBrush="Gray" BorderThickness="0,1,0,0"
                 Visibility="{Binding IsManagerOrAdmin, Converter={StaticResource BoolToVis}}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
 
-                <!-- Перейти к заказам (Менеджер/Админ) -->
                 <Button Content="Заказы" Click="BtnOrders_Click" Margin="0,0,10,0"
                         Visibility="{Binding IsManagerOrAdmin, Converter={StaticResource BoolToVis}}"/>
 
-                <!-- Добавить новый товар (Админ) -->
                 <Button Content="Добавить" Click="BtnAddProduct_Click" Margin="0,0,10,0"
                         Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}"/>
 
-                <!-- Удалить выбранный товар (Админ) -->
                 <Button Content="Удалить" Click="BtnDelete_Click" Background="#FF6347"
                         Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}"/>
             </StackPanel>

@@ -45,7 +45,6 @@ namespace ShoeStoreApp.Pages
 
                 var query = Core.Context.Products.AsQueryable();
 
-                // 1. Фильтрация
                 if (CmbFilter != null && CmbFilter.SelectedValue != null)
                 {
                     int catId = (int)CmbFilter.SelectedValue;
@@ -53,21 +52,18 @@ namespace ShoeStoreApp.Pages
                         query = query.Where(p => p.CategoryID == catId);
                 }
 
-                // 2. Поиск
                 string searchText = txtSearch != null ? txtSearch.Text : "";
                 if (!string.IsNullOrWhiteSpace(searchText))
                     query = query.Where(p => p.ProductName.Contains(searchText) || p.Description.Contains(searchText));
 
-                // 3. Сортировка
                 int sortIndex = CmbSort != null ? CmbSort.SelectedIndex : 0;
                 if (sortIndex == 1) query = query.OrderBy(p => p.Price);
                 else if (sortIndex == 2) query = query.OrderByDescending(p => p.Price);
 
-                // 4. Выборка + назначение числового ID
                 var rawList = query.ToList();
                 var products = rawList.Select((p, index) => new ProductModel
                 {
-                    Id = index + 1, // Числовой ID (1, 2, 3...)
+                    Id = index + 1, 
                     Article = p.Article,
                     ProductName = p.ProductName,
                     CategoryName = p.Categories.CategoryName,
@@ -93,7 +89,6 @@ namespace ShoeStoreApp.Pages
         private void CmbSort_SelectionChanged(object sender, SelectionChangedEventArgs e) { LoadProducts(); }
         private void CmbFilter_SelectionChanged(object sender, SelectionChangedEventArgs e) { LoadProducts(); }
 
-        // Двойной клик по карточке — редактирование (для Админа)
         private void ProductCard_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (!IsAdmin) return;

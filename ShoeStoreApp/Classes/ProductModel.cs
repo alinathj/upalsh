@@ -1,9 +1,11 @@
-﻿namespace ShoeStoreApp.Classes
+﻿using System;
+
+namespace ShoeStoreApp.Classes
 {
     public class ProductModel
     {
-        public int Id { get; set; } 
-        public string Article { get; set; } 
+        public int Id { get; set; }
+        public string Article { get; set; }
         public string ProductName { get; set; }
         public string CategoryName { get; set; }
         public string Description { get; set; }
@@ -15,7 +17,8 @@
         public int StockQuantity { get; set; }
         public string Photo { get; set; }
 
-        public decimal FinalPrice => Price - (Price * Discount / 100);
+        public decimal FinalPrice => Math.Round(Price - (Price * Discount / 100), 0);
+
         public bool HasDiscount => Discount > 0;
         public bool IsHighDiscount => Discount > 15;
         public bool IsOutOfStock => StockQuantity == 0;

@@ -56,7 +56,6 @@ namespace ShoeStoreApp.Pages
             }
         }
 
-        // Двойной клик по строке заказа — открытие редактирования (для Админа)
         private void Row_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (!IsAdmin) return;
