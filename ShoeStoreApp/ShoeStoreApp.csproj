@@ -194,6 +194,10 @@
       <LastGenOutput>Model1.Designer.cs</LastGenOutput>
     </EntityDeploy>
     <None Include="db\shoes.bak" />
+    <None Include="docx\Скриншоты корректной работы системы Игрушки.docx" />
+    <None Include="docx\Скриншоты корректной работы системы Игрушки.pdf" />
+    <None Include="docx\Тестовые Сценарии - Маркетплейс Игрушек.docx" />
+    <None Include="docx\Тестовые Сценарии - Маркетплейс Игрушек.pdf" />
     <None Include="Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
     </None>
@@ -257,6 +261,7 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="docx\ДиаграммаПрецедентов.png" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
@@ -268,8 +273,6 @@
       <LastGenOutput>Model1.cs</LastGenOutput>
     </Content>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="docx\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
